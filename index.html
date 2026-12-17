@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кинотека — Алиса AI</title>
+<style>
+:root{--bg:#0d0b16;--panel:#171425;--panel2:#211c34;--line:#302945;--text:#f5f1ff;--muted:#aaa2bd;--purple:#9a75ff;--pink:#df79d2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,#292044 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{padding:26px 18px;border-right:1px solid var(--line);background:#100e1b}.brand{font-size:22px;font-weight:800;margin:0 0 34px}.brand span{color:var(--purple)}.nav{display:grid;gap:8px}.nav a{padding:12px 14px;color:var(--muted);text-decoration:none;border-radius:12px}.nav a.active,.nav a:hover{background:var(--panel2);color:white}.side-note{margin-top:35px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+main{padding:34px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:#b9a4ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}h1{font-size:clamp(28px,4vw,42px);margin:6px 0}.sub{color:var(--muted)}.avatar{background:linear-gradient(135deg,#8b69ff,#d46ac8);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-bottom:26px}.welcome,.assistant,.section,.movie{background:linear-gradient(145deg,#1d1930,#151222);border:1px solid var(--line);border-radius:20px}.welcome{padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:center}.welcome h2{font-size:28px;margin:7px 0}.welcome p{color:var(--muted);max-width:540px}.pill{display:inline-flex;width:max-content;padding:6px 10px;border-radius:99px;background:#33264e;color:#d9caff;font-size:12px}.assistant{padding:22px}.aihead{display:flex;align-items:center;gap:12px;margin-bottom:10px}.orb{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8764ff,#e078d2);display:grid;place-items:center;font-size:21px}.assistant h3{margin:0}.assistant small{color:#a9e8c1}.assistant p{color:var(--muted);font-size:13px}.prompt{display:flex;gap:8px;margin-top:16px}.prompt input{min-width:0;flex:1;background:#100e1b;border:1px solid #45385f;border-radius:12px;padding:13px;color:white;outline:none}.prompt input:focus{border-color:var(--purple)}button{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#8c6bff,#c16bd4);color:white;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#302746;border:1px solid #51436d}.hint{font-size:11px!important;margin-bottom:0}.section{padding:22px;margin-bottom:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.section h2{margin:0;font-size:20px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.movie{overflow:hidden}.poster{height:190px;display:flex;align-items:end;padding:14px;background:linear-gradient(155deg,#2e3866,#111827 60%,#6b3e77);position:relative}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0b16bb,transparent 70%)}.poster span{z-index:1;font-size:12px;letter-spacing:2px;color:#e8dfff}.poster.dune{background:linear-gradient(155deg,#b8793d,#422b2c 65%,#171222)}.poster.matrix{background:linear-gradient(155deg,#1c614e,#101a1a 65%,#111)}.poster.spider{background:linear-gradient(155deg,#a82c40,#281b42 65%,#10101a)}.movieinfo{padding:14px}.movieinfo h3{margin:0 0 4px;font-size:16px}.movieinfo p{margin:0;color:var(--muted);font-size:12px}.rating{color:#f4cf7a;font-size:12px;margin-top:9px}.toast{position:fixed;bottom:22px;right:22px;background:#252039;border:1px solid #6b5792;padding:12px 16px;border-radius:12px;display:none;box-shadow:0 10px 30px #0008}.result{margin-top:15px;display:none;background:#100e1b;border:1px solid var(--line);border-radius:14px;padding:14px}.result strong{display:block;margin-bottom:5px}.result p{margin:4px 0}.result-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}.brand{margin:0 0 12px}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:9px 12px}.side-note{display:none}main{padding:20px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:10px}.poster{height:145px}.section{padding:15px}.welcome{padding:21px}.prompt{flex-direction:column}.prompt button{width:100%}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">🎬 Кино<span>тека</span></div>
+  <nav class="nav"><a class="active" href="#">⌂ Главная</a><a href="#catalog">▦ Каталог</a><a href="#assistant">✦ Алиса AI</a><a href="#catalog">♡ Избранное</a></nav>
+  <div class="side-note">Твоя личная коллекция кино.<br><br>✨ Создавай новые кинокарточки вместе с Алисой.</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">ТВОЯ ЛИЧНАЯ КИНОТЕКА</div><h1>Добро пожаловать!</h1><div class="sub">Находи фильмы и создавай собственные кинокарточки.</div></div><div class="avatar">К</div></div>
+  <div class="hero">
+    <section class="welcome"><span class="pill">ТВОЯ КОЛЛЕКЦИЯ</span><h2>Каждая история<br>начинается с фильма.</h2><p>Собирай любимые фильмы в одном месте, открывай новые истории и пополняй каталог с помощью искусственного интеллекта.</p><button onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">Создать кинокарточку ✦</button></section>
+    <section class="assistant" id="assistant">
+      <div class="aihead"><div class="orb">✦</div><div><h3>Алиса AI</h3><small>● Помощник Кинотеки</small></div></div>
+      <p>Напиши название фильма — я подготовлю кинокарточку с жанром, годом, рейтингом и описанием.</p>
+      <div class="prompt"><input id="movieInput" placeholder="Например: Интерстеллар" onkeydown="if(event.key==='Enter')createCard()"><button onclick="createCard()">Создать</button></div>
+      <p class="hint">Попробуй: «Дюна», «Матрица» или придумай свой фильм.</p>
+      <div class="result" id="result"><strong id="rTitle"></strong><p id="rMeta"></p><p id="rDesc"></p><div class="result-actions"><button onclick="addCard()">Добавить в каталог</button><button class="secondary" onclick="document.querySelector('#movieInput').focus()">Изменить запрос</button></div></div>
+    </section>
+  </div>
+  <section class="section" id="catalog"><div class="sectionhead"><h2>Популярное в каталоге</h2><span class="pill" id="count">4 фильма</span></div><div class="cards" id="cards">
+    <article class="movie"><div class="poster"><span>INTERSTELLAR</span></div><div class="movieinfo"><h3>Интерстеллар</h3><p>2014 · Фантастика</p><div class="rating">★ 8.7</div></div></article>
+    <article class="movie"><div class="poster dune"><span>DUNE</span></div><div class="movieinfo"><h3>Дюна</h3><p>2021 · Фантастика</p><div class="rating">★ 8.0</div></div></article>
+    <article class="movie"><div class="poster matrix"><span>THE MATRIX</span></div><div class="movieinfo"><h3>Матрица</h3><p>1999 · Фантастика</p><div class="rating">★ 8.7</div></div></article>
+    <article class="movie"><div class="poster spider"><span>SPIDER-MAN</span></div><div class="movieinfo"><h3>Человек-паук: Нет пути домой</h3><p>2021 · Боевик</p><div class="rating">★ 8.0</div></div></article>
+  </div></section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+let pending=null;
+const movies={
+'interstellar':{title:'Интерстеллар',year:'2014',genre:'Фантастика · Драма',rating:'8.7',desc:'Команда исследователей отправляется за пределы нашей галактики, чтобы найти человечеству новый дом.'},
+'интерстеллар':{title:'Интерстеллар',year:'2014',genre:'Фантастика · Драма',rating:'8.7',desc:'Команда исследователей отправляется за пределы нашей галактики, чтобы найти человечеству новый дом.'},
+'дюна':{title:'Дюна',year:'2021',genre:'Фантастика · Приключения',rating:'8.0',desc:'Молодой Пол Атрейдес прибывает на пустынную планету Арракис, от которой зависит будущее целой империи.'},
+'матрица':{title:'Матрица',year:'1999',genre:'Фантастика · Боевик',rating:'8.7',desc:'Программист узнаёт, что привычная реальность может быть искусственной системой.'}
+};
+function createCard(){
+ const q=document.getElementById('movieInput').value.trim();if(!q){notify('Сначала введи название фильма.');return}
+ const key=q.toLowerCase();pending=movies[key]||{title:q,year:'Не указан',genre:'Жанр не определён',rating:'—',desc:'Демонстрационная карточка. В полной версии Алиса AI заполнит сведения о фильме и подготовит описание.'};
+ document.getElementById('rTitle').textContent=pending.title;
+ document.getElementById('rMeta').textContent=`${pending.year} · ${pending.genre} · ★ ${pending.rating}`;
+ document.getElementById('rDesc').textContent=pending.desc;
+ document.getElementById('result').style.display='block';
+}
+function addCard(){if(!pending)return;const el=document.createElement('article');el.className='movie';el.innerHTML=`<div class="poster"><span>✦ ${escapeHtml(pending.title.toUpperCase())}</span></div><div class="movieinfo"><h3></h3><p></p><div class="rating"></div></div>`;el.querySelector('h3').textContent=pending.title;el.querySelector('p').textContent=pending.year+' · '+pending.genre;el.querySelector('.rating').textContent='★ '+pending.rating;document.getElementById('cards').prepend(el);document.getElementById('count').textContent=document.querySelectorAll('.movie').length+' фильма';document.getElementById('result').style.display='none';document.getElementById('movieInput').value='';notify('Кинокарточка добавлена в каталог!');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notify(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
+</script>
+</body></html>
